@@ -15,8 +15,6 @@
       </feMerge>
     </filter>
     <style>
-      .bg { fill: #030406; }
-
       /* WELCOME inicial que se desvanece justo antes del boom */
       .welcome {
         font-family: 'Courier New', monospace;
@@ -171,8 +169,6 @@
       }
     </style>
   </defs>
-
-  <rect width="850" height="280" rx="12" class="bg" />
 
   <text x="425" y="128" text-anchor="middle" class="welcome">WELCOME</text>
 
