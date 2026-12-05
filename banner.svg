@@ -1,28 +1,28 @@
 <svg width="850" height="280" viewBox="0 0 850 280" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="3.8" result="blur" />
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feGaussianBlur stdDeviation="6" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
     <style>
-      .bg { fill: #0d1117; }
+      .bg { fill: #030406; }
 
       /* WELCOME inicial que se desvanece justo antes del boom */
       .welcome {
         font-family: 'Courier New', monospace;
         font-weight: 900;
         font-size: 38px;
-        fill: #ffffff;
+        fill: #f8fafc;
         letter-spacing: 10px;
         transform-box: fill-box;
         transform-origin: center;
@@ -32,7 +32,7 @@
 
       /* Núcleo explosivo + onda expansiva */
       .core {
-        fill: #ffffff;
+        fill: #f8fafc;
         opacity: 0;
         transform-origin: 425px 122px;
         filter: url(#strongGlow);
@@ -42,8 +42,8 @@
 
       .ring {
         fill: none;
-        stroke: #38bdf8;
-        stroke-width: 3;
+        stroke: #cbd5e1;
+        stroke-width: 2.5;
         transform-origin: 425px 122px;
         opacity: 0;
         animation: shockwave 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -52,8 +52,8 @@
 
       .ring2 {
         fill: none;
-        stroke: #a855f7;
-        stroke-width: 2;
+        stroke: #64748b;
+        stroke-width: 1.8;
         transform-origin: 425px 122px;
         opacity: 0;
         animation: shockwave 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -84,7 +84,7 @@
         font-family: 'Courier New', monospace;
         font-weight: bold;
         font-size: 16px;
-        fill: #a855f7;
+        fill: #94a3b8;
         letter-spacing: 5px;
         opacity: 0;
         filter: url(#glow);
@@ -100,14 +100,14 @@
       }
 
       @keyframes coreBoom {
-        0% { transform: scale(0.1); opacity: 1; fill: #ffffff; }
-        35% { transform: scale(3.2); opacity: 1; fill: #38bdf8; }
-        100% { transform: scale(0); opacity: 0; fill: #a855f7; }
+        0% { transform: scale(0.1); opacity: 0.95; fill: #f8fafc; }
+        35% { transform: scale(3.2); opacity: 0.85; fill: #cbd5e1; }
+        100% { transform: scale(0); opacity: 0; fill: #64748b; }
       }
 
       @keyframes shockwave {
-        0% { transform: scale(0.1); opacity: 0.95; }
-        70% { opacity: 0.45; }
+        0% { transform: scale(0.1); opacity: 0.75; }
+        70% { opacity: 0.32; }
         100% { transform: scale(4.8); opacity: 0; }
       }
 
@@ -115,53 +115,53 @@
         0% {
           transform: translate(425px, 122px) scale(0.2);
           opacity: 1;
-          fill: #ffffff;
+          fill: #f8fafc;
         }
         35% {
           transform: translate(var(--ex), var(--ey)) scale(1.35);
           opacity: 1;
-          fill: #f43f5e;
+          fill: #94a3b8;
         }
         68% {
           transform: translate(var(--fx), var(--fy)) scale(1.1);
           opacity: 1;
-          fill: #a855f7;
+          fill: #cbd5e1;
         }
         100% {
           transform: translate(var(--fx), var(--fy)) scale(1);
           opacity: 1;
-          fill: #38bdf8;
+          fill: #e2e8f0;
         }
       }
 
       @keyframes burstOut {
-        0% { transform: translate(425px, 122px) scale(1.2); opacity: 1; }
-        65% { opacity: 0.9; }
+        0% { transform: translate(425px, 122px) scale(1.2); opacity: 0.9; }
+        65% { opacity: 0.55; }
         100% { transform: translate(var(--ex), var(--ey)) scale(0.25); opacity: 0; }
       }
 
       @keyframes starEntry {
         0% {
           transform: translate(425px, 122px) scale(1.1);
-          opacity: 1;
+          opacity: 0.9;
         }
         100% {
           transform: translate(var(--ex), var(--ey)) scale(0.75);
-          opacity: 0.75;
+          opacity: 0.68;
         }
       }
 
       @keyframes starDrift {
         0% {
           transform: translate(var(--ex), var(--ey)) scale(0.75);
-          opacity: 0.45;
+          opacity: 0.35;
         }
         50% {
-          opacity: 0.95;
+          opacity: 0.85;
         }
         100% {
           transform: translate(calc(var(--ex) + var(--dx)), calc(var(--ey) + var(--dy))) scale(0.95);
-          opacity: 0.55;
+          opacity: 0.45;
         }
       }
 
@@ -174,75 +174,68 @@
 
   <rect width="850" height="280" rx="12" class="bg" />
 
-  
   <text x="425" y="128" text-anchor="middle" class="welcome">WELCOME</text>
 
-  
   <circle cx="425" cy="122" r="35" class="ring" />
   <circle cx="425" cy="122" r="35" class="ring2" />
 
-  
   <circle cx="425" cy="122" r="14" class="core" />
 
-  
   <g>
-    <rect width="6" height="6" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 45px; --ey: 25px;" />
-    <rect width="5" height="5" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 85px; --ey: 65px;" />
-    <rect width="7" height="7" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 120px; --ey: 20px;" />
-    <rect width="5" height="5" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 165px; --ey: 45px;" />
-    <rect width="6" height="6" fill="#10b981" class="spark" style="animation-delay: 0.90s; --ex: 215px; --ey: 18px;" />
-    <rect width="5" height="5" fill="#ffffff" class="spark" style="animation-delay: 0.90s; --ex: 265px; --ey: 48px;" />
-    <rect width="6" height="6" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 315px; --ey: 16px;" />
-    <rect width="5" height="5" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 365px; --ey: 32px;" />
-    <rect width="6" height="6" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 425px; --ey: 14px;" />
-    <rect width="5" height="5" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 485px; --ey: 28px;" />
-    <rect width="6" height="6" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 535px; --ey: 18px;" />
-    <rect width="5" height="5" fill="#10b981" class="spark" style="animation-delay: 0.90s; --ex: 585px; --ey: 42px;" />
-    <rect width="7" height="7" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 635px; --ey: 22px;" />
-    <rect width="5" height="5" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 685px; --ey: 52px;" />
-    <rect width="6" height="6" fill="#ffffff" class="spark" style="animation-delay: 0.90s; --ex: 735px; --ey: 24px;" />
-    <rect width="6" height="6" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 785px; --ey: 46px;" />
-    <rect width="5" height="5" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 815px; --ey: 85px;" />
-    <rect width="6" height="6" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 35px; --ey: 95px;" />
-    <rect width="6" height="6" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 55px; --ey: 235px;" />
-    <rect width="5" height="5" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 105px; --ey: 250px;" />
-    <rect width="7" height="7" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 155px; --ey: 222px;" />
-    <rect width="5" height="5" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 205px; --ey: 255px;" />
-    <rect width="6" height="6" fill="#10b981" class="spark" style="animation-delay: 0.90s; --ex: 255px; --ey: 228px;" />
-    <rect width="5" height="5" fill="#ffffff" class="spark" style="animation-delay: 0.90s; --ex: 305px; --ey: 252px;" />
-    <rect width="6" height="6" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 355px; --ey: 225px;" />
-    <rect width="5" height="5" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 405px; --ey: 256px;" />
-    <rect width="6" height="6" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 455px; --ey: 224px;" />
-    <rect width="5" height="5" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 505px; --ey: 254px;" />
-    <rect width="6" height="6" fill="#a855f7" class="spark" style="animation-delay: 0.90s; --ex: 555px; --ey: 228px;" />
-    <rect width="5" height="5" fill="#10b981" class="spark" style="animation-delay: 0.90s; --ex: 605px; --ey: 252px;" />
-    <rect width="7" height="7" fill="#38bdf8" class="spark" style="animation-delay: 0.90s; --ex: 655px; --ey: 222px;" />
-    <rect width="5" height="5" fill="#f43f5e" class="spark" style="animation-delay: 0.90s; --ex: 705px; --ey: 250px;" />
-    <rect width="6" height="6" fill="#ffffff" class="spark" style="animation-delay: 0.90s; --ex: 755px; --ey: 230px;" />
-    <rect width="6" height="6" fill="#22d3ee" class="spark" style="animation-delay: 0.90s; --ex: 805px; --ey: 215px;" />
+    <rect width="6" height="6" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 45px; --ey: 25px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 85px; --ey: 65px;" />
+    <rect width="7" height="7" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 120px; --ey: 20px;" />
+    <rect width="5" height="5" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 165px; --ey: 45px;" />
+    <rect width="6" height="6" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 215px; --ey: 18px;" />
+    <rect width="5" height="5" fill="#f8fafc" class="spark" style="animation-delay: 0.90s; --ex: 265px; --ey: 48px;" />
+    <rect width="6" height="6" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 315px; --ey: 16px;" />
+    <rect width="5" height="5" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 365px; --ey: 32px;" />
+    <rect width="6" height="6" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 425px; --ey: 14px;" />
+    <rect width="5" height="5" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 485px; --ey: 28px;" />
+    <rect width="6" height="6" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 535px; --ey: 18px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 585px; --ey: 42px;" />
+    <rect width="7" height="7" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 635px; --ey: 22px;" />
+    <rect width="5" height="5" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 685px; --ey: 52px;" />
+    <rect width="6" height="6" fill="#f8fafc" class="spark" style="animation-delay: 0.90s; --ex: 735px; --ey: 24px;" />
+    <rect width="6" height="6" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 785px; --ey: 46px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 815px; --ey: 85px;" />
+    <rect width="6" height="6" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 35px; --ey: 95px;" />
+    <rect width="6" height="6" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 55px; --ey: 235px;" />
+    <rect width="5" height="5" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 105px; --ey: 250px;" />
+    <rect width="7" height="7" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 155px; --ey: 222px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 205px; --ey: 255px;" />
+    <rect width="6" height="6" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 255px; --ey: 228px;" />
+    <rect width="5" height="5" fill="#f8fafc" class="spark" style="animation-delay: 0.90s; --ex: 305px; --ey: 252px;" />
+    <rect width="6" height="6" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 355px; --ey: 225px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 405px; --ey: 256px;" />
+    <rect width="6" height="6" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 455px; --ey: 224px;" />
+    <rect width="5" height="5" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 505px; --ey: 254px;" />
+    <rect width="6" height="6" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 555px; --ey: 228px;" />
+    <rect width="5" height="5" fill="#64748b" class="spark" style="animation-delay: 0.90s; --ex: 605px; --ey: 252px;" />
+    <rect width="7" height="7" fill="#cbd5e1" class="spark" style="animation-delay: 0.90s; --ex: 655px; --ey: 222px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="spark" style="animation-delay: 0.90s; --ex: 705px; --ey: 250px;" />
+    <rect width="6" height="6" fill="#f8fafc" class="spark" style="animation-delay: 0.90s; --ex: 755px; --ey: 230px;" />
+    <rect width="6" height="6" fill="#e2e8f0" class="spark" style="animation-delay: 0.90s; --ex: 805px; --ey: 215px;" />
   </g>
 
-  
   <g filter="url(#glow)">
-    <rect width="5" height="5" fill="#38bdf8" class="star" style="--delay: 0.92s; --ex: 75px; --ey: 120px; --dx: 16px; --dy: -14px;" />
-    <rect width="5" height="5" fill="#a855f7" class="star" style="--delay: 0.95s; --ex: 775px; --ey: 130px; --dx: -18px; --dy: 14px;" />
-    <rect width="4" height="4" fill="#22d3ee" class="star" style="--delay: 0.98s; --ex: 125px; --ey: 55px; --dx: 14px; --dy: 16px;" />
-    <rect width="4" height="4" fill="#f43f5e" class="star" style="--delay: 1.01s; --ex: 725px; --ey: 58px; --dx: -15px; --dy: -14px;" />
-    <rect width="5" height="5" fill="#38bdf8" class="star" style="--delay: 1.04s; --ex: 135px; --ey: 205px; --dx: 12px; --dy: -16px;" />
-    <rect width="5" height="5" fill="#a855f7" class="star" style="--delay: 1.07s; --ex: 715px; --ey: 205px; --dx: -12px; --dy: 16px;" />
-    <rect width="4" height="4" fill="#10b981" class="star" style="--delay: 1.10s; --ex: 220px; --ey: 165px; --dx: 10px; --dy: -10px;" />
-    <rect width="4" height="4" fill="#22d3ee" class="star" style="--delay: 1.13s; --ex: 630px; --ey: 165px; --dx: -10px; --dy: 10px;" />
-    <rect width="4" height="4" fill="#ffffff" class="star" style="--delay: 1.16s; --ex: 315px; --ey: 48px; --dx: 12px; --dy: -9px;" />
-    <rect width="4" height="4" fill="#ffffff" class="star" style="--delay: 1.19s; --ex: 535px; --ey: 48px; --dx: -12px; --dy: 9px;" />
-    <rect width="4" height="4" fill="#a855f7" class="star" style="--delay: 1.22s; --ex: 280px; --ey: 215px; --dx: 14px; --dy: -11px;" />
-    <rect width="4" height="4" fill="#38bdf8" class="star" style="--delay: 1.25s; --ex: 570px; --ey: 215px; --dx: -14px; --dy: 11px;" />
-    <rect width="4" height="4" fill="#22d3ee" class="star" style="--delay: 1.28s; --ex: 90px; --ey: 185px; --dx: 15px; --dy: 8px;" />
-    <rect width="4" height="4" fill="#f43f5e" class="star" style="--delay: 1.31s; --ex: 760px; --ey: 80px; --dx: -15px; --dy: -8px;" />
+    <rect width="5" height="5" fill="#cbd5e1" class="star" style="--delay: 0.92s; --ex: 75px; --ey: 120px; --dx: 16px; --dy: -14px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="star" style="--delay: 0.95s; --ex: 775px; --ey: 130px; --dx: -18px; --dy: 14px;" />
+    <rect width="4" height="4" fill="#e2e8f0" class="star" style="--delay: 0.98s; --ex: 125px; --ey: 55px; --dx: 14px; --dy: 16px;" />
+    <rect width="4" height="4" fill="#64748b" class="star" style="--delay: 1.01s; --ex: 725px; --ey: 58px; --dx: -15px; --dy: -14px;" />
+    <rect width="5" height="5" fill="#cbd5e1" class="star" style="--delay: 1.04s; --ex: 135px; --ey: 205px; --dx: 12px; --dy: -16px;" />
+    <rect width="5" height="5" fill="#94a3b8" class="star" style="--delay: 1.07s; --ex: 715px; --ey: 205px; --dx: -12px; --dy: 16px;" />
+    <rect width="4" height="4" fill="#64748b" class="star" style="--delay: 1.10s; --ex: 220px; --ey: 165px; --dx: 10px; --dy: -10px;" />
+    <rect width="4" height="4" fill="#e2e8f0" class="star" style="--delay: 1.13s; --ex: 630px; --ey: 165px; --dx: -10px; --dy: 10px;" />
+    <rect width="4" height="4" fill="#f8fafc" class="star" style="--delay: 1.16s; --ex: 315px; --ey: 48px; --dx: 12px; --dy: -9px;" />
+    <rect width="4" height="4" fill="#f8fafc" class="star" style="--delay: 1.19s; --ex: 535px; --ey: 48px; --dx: -12px; --dy: 9px;" />
+    <rect width="4" height="4" fill="#94a3b8" class="star" style="--delay: 1.22s; --ex: 280px; --ey: 215px; --dx: 14px; --dy: -11px;" />
+    <rect width="4" height="4" fill="#cbd5e1" class="star" style="--delay: 1.25s; --ex: 570px; --ey: 215px; --dx: -14px; --dy: 11px;" />
+    <rect width="4" height="4" fill="#e2e8f0" class="star" style="--delay: 1.28s; --ex: 90px; --ey: 185px; --dx: 15px; --dy: 8px;" />
+    <rect width="4" height="4" fill="#64748b" class="star" style="--delay: 1.31s; --ex: 760px; --ey: 80px; --dx: -15px; --dy: -8px;" />
   </g>
 
-  
   <g filter="url(#glow)">
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.85s; --ex: 115px; --ey: 40px; --fx: 198px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.89s; --ex: 95px; --ey: 90px; --fx: 198px; --fy: 93px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.93s; --ex: 140px; --ey: 165px; --fx: 198px; --fy: 104px;" />
@@ -251,7 +244,6 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.05s; --ex: 225px; --ey: 210px; --fx: 209px; --fy: 126px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.09s; --ex: 210px; --ey: 165px; --fx: 220px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.87s; --ex: 180px; --ey: 28px; --fx: 247px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.91s; --ex: 235px; --ey: 18px; --fx: 258px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.95s; --ex: 275px; --ey: 42px; --fx: 269px; --fy: 82px;" />
@@ -264,11 +256,9 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.23s; --ex: 235px; --ey: 238px; --fx: 258px; --fy: 126px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.27s; --ex: 288px; --ey: 212px; --fx: 269px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 1.00s; --ex: 298px; --ey: 38px; --fx: 295px; --fy: 104px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.10s; --ex: 315px; --ey: 196px; --fx: 306px; --fy: 104px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.89s; --ex: 308px; --ey: 26px; --fx: 333px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.93s; --ex: 348px; --ey: 22px; --fx: 344px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.97s; --ex: 292px; --ey: 76px; --fx: 333px; --fy: 93px;" />
@@ -280,7 +270,6 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.21s; --ex: 326px; --ey: 230px; --fx: 333px; --fy: 126px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.25s; --ex: 356px; --ey: 220px; --fx: 344px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.91s; --ex: 382px; --ey: 18px; --fx: 382px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.95s; --ex: 406px; --ey: 32px; --fx: 393px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.99s; --ex: 430px; --ey: 22px; --fx: 404px; --fy: 82px;" />
@@ -292,7 +281,6 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.23s; --ex: 406px; --ey: 214px; --fx: 393px; --fy: 126px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.27s; --ex: 430px; --ey: 230px; --fx: 404px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.93s; --ex: 442px; --ey: 14px; --fx: 431px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.97s; --ex: 482px; --ey: 18px; --fx: 453px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.01s; --ex: 426px; --ey: 62px; --fx: 431px; --fy: 93px;" />
@@ -303,11 +291,9 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.21s; --ex: 478px; --ey: 205px; --fx: 448px; --fy: 115px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.25s; --ex: 458px; --ey: 238px; --fx: 442px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 1.03s; --ex: 512px; --ey: 32px; --fx: 480px; --fy: 104px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.13s; --ex: 522px; --ey: 220px; --fx: 491px; --fy: 104px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.95s; --ex: 538px; --ey: 22px; --fx: 518px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 0.99s; --ex: 568px; --ey: 18px; --fx: 529px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.03s; --ex: 598px; --ey: 32px; --fx: 540px; --fy: 82px;" />
@@ -318,7 +304,6 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.23s; --ex: 572px; --ey: 235px; --fx: 529px; --fy: 126px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.27s; --ex: 602px; --ey: 215px; --fx: 540px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.97s; --ex: 612px; --ey: 22px; --fx: 567px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.01s; --ex: 642px; --ey: 18px; --fx: 578px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.05s; --ex: 672px; --ey: 36px; --fx: 589px; --fy: 82px;" />
@@ -330,7 +315,6 @@
     <rect width="9" height="9" class="p" style="animation-delay: 1.29s; --ex: 602px; --ey: 190px; --fx: 567px; --fy: 115px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.33s; --ex: 618px; --ey: 230px; --fx: 567px; --fy: 126px;" />
 
-    
     <rect width="9" height="9" class="p" style="animation-delay: 0.99s; --ex: 692px; --ey: 22px; --fx: 616px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.03s; --ex: 722px; --ey: 32px; --fx: 627px; --fy: 82px;" />
     <rect width="9" height="9" class="p" style="animation-delay: 1.07s; --ex: 752px; --ey: 50px; --fx: 638px; --fy: 82px;" />
