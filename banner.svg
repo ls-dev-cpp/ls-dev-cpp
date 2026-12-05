@@ -1,7 +1,7 @@
 <svg width="850" height="280" viewBox="0 0 850 280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -9,71 +9,183 @@
     </filter>
     <style>
       .bg { fill: #0d1117; }
-      .spark {
+      
+      .core {
         fill: #ffffff;
-        transform-origin: 425px 140px;
-        animation: sparkAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        transform-origin: 425px 125px;
+        animation: flash 0.6s ease-out forwards;
       }
-      .px {
+
+      /* Cada píxel nace en el centro (425, 125), explota a (ex, ey) y luego forma la letra en (x, y) */
+      .p {
         opacity: 0;
-        animation: explode 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.3s;
+        animation: morph 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: 0.25s;
       }
-      .title {
-        font-family: 'Courier New', monospace;
-        font-weight: 900;
-        font-size: 54px;
-        fill: #38bdf8;
-        letter-spacing: 6px;
+
+      /* Píxeles extra de ambiente que quedan flotando en el fondo */
+      .dust {
         opacity: 0;
-        filter: url(#neon);
-        animation: assemble 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        animation-delay: 0.9s;
+        animation: scatter 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.25s;
       }
-      .subtitle {
+
+      .sub {
         font-family: 'Courier New', monospace;
-        font-size: 18px;
+        font-weight: bold;
+        font-size: 16px;
         fill: #a855f7;
-        letter-spacing: 3px;
+        letter-spacing: 5px;
         opacity: 0;
-        animation: fadeUp 0.8s ease-out forwards;
-        animation-delay: 1.5s;
+        animation: subIn 0.8s ease-out forwards;
+        animation-delay: 2.1s;
       }
-      @keyframes sparkAnim {
+
+      @keyframes flash {
         0% { transform: scale(0); opacity: 1; }
-        50% { transform: scale(1.8); opacity: 1; }
+        40% { transform: scale(2.5); opacity: 1; }
         100% { transform: scale(0); opacity: 0; }
       }
-      @keyframes explode {
-        0% { transform: translate(0, 0) scale(1); opacity: 1; }
-        70% { opacity: 1; }
-        100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0.7; }
+
+      @keyframes morph {
+        0% {
+          transform: translate(425px, 125px) scale(0.2);
+          opacity: 1;
+          fill: #ffffff;
+        }
+        38% {
+          transform: translate(var(--ex), var(--ey)) scale(1.25);
+          opacity: 1;
+          fill: #a855f7;
+        }
+        100% {
+          transform: translate(var(--fx), var(--fy)) scale(1);
+          opacity: 1;
+          fill: #38bdf8;
+        }
       }
-      @keyframes assemble {
-        0% { opacity: 0; letter-spacing: 35px; transform: scale(1.3); }
-        60% { opacity: 1; letter-spacing: 4px; }
-        100% { opacity: 1; letter-spacing: 6px; transform: scale(1); }
+
+      @keyframes scatter {
+        0% { transform: translate(425px, 125px) scale(1); opacity: 1; }
+        60% { opacity: 0.9; }
+        100% { transform: translate(var(--ex), var(--ey)) scale(0.4); opacity: 0.45; }
       }
-      @keyframes fadeUp {
-        0% { opacity: 0; transform: translateY(12px); }
+
+      @keyframes subIn {
+        0% { opacity: 0; transform: translateY(10px); }
         100% { opacity: 1; transform: translateY(0); }
       }
     </style>
   </defs>
+
+  
   <rect width="850" height="280" rx="12" class="bg" />
-  <circle cx="425" cy="140" r="12" class="spark" />
-  <rect x="421" y="136" width="8" height="8" fill="#38bdf8" class="px" style="--tx: -280px; --ty: -90px;" />
-  <rect x="421" y="136" width="10" height="10" fill="#a855f7" class="px" style="--tx: 260px; --ty: -85px;" />
-  <rect x="421" y="136" width="6" height="6" fill="#22d3ee" class="px" style="--tx: -190px; --ty: 95px;" />
-  <rect x="421" y="136" width="9" height="9" fill="#f43f5e" class="px" style="--tx: 210px; --ty: 80px;" />
-  <rect x="421" y="136" width="7" height="7" fill="#38bdf8" class="px" style="--tx: -340px; --ty: 20px;" />
-  <rect x="421" y="136" width="8" height="8" fill="#a855f7" class="px" style="--tx: 330px; --ty: -15px;" />
-  <rect x="421" y="136" width="6" height="6" fill="#10b981" class="px" style="--tx: -110px; --ty: -105px;" />
-  <rect x="421" y="136" width="9" height="9" fill="#38bdf8" class="px" style="--tx: 130px; --ty: 105px;" />
-  <rect x="421" y="136" width="7" height="7" fill="#f43f5e" class="px" style="--tx: -240px; --ty: -40px;" />
-  <rect x="421" y="136" width="8" height="8" fill="#22d3ee" class="px" style="--tx: 290px; --ty: 45px;" />
-  <rect x="421" y="136" width="5" height="5" fill="#ffffff" class="px" style="--tx: -60px; --ty: 110px;" />
-  <rect x="421" y="136" width="6" height="6" fill="#ffffff" class="px" style="--tx: 80px; --ty: -100px;" />
-  <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" class="title">LS-DEV-CPP</text>
-  <text x="50%" y="66%" dominant-baseline="middle" text-anchor="middle" class="subtitle">&lt; C++ DEVELOPER /&gt;</text>
-</svg>
+
+  
+  <circle cx="425" cy="125" r="14" class="core" />
+
+  
+  <rect width="6" height="6" fill="#f43f5e" class="dust" style="--ex: 90px; --ey: 35px;" />
+  <rect width="5" height="5" fill="#22d3ee" class="dust" style="--ex: 760px; --ey: 40px;" />
+  <rect width="7" height="7" fill="#a855f7" class="dust" style="--ex: 120px; --ey: 235px;" />
+  <rect width="6" height="6" fill="#38bdf8" class="dust" style="--ex: 730px; --ey: 230px;" />
+  <rect width="5" height="5" fill="#10b981" class="dust" style="--ex: 60px; --ey: 140px;" />
+  <rect width="6" height="6" fill="#f43f5e" class="dust" style="--ex: 790px; --ey: 135px;" />
+  <rect width="4" height="4" fill="#ffffff" class="dust" style="--ex: 240px; --ey: 25px;" />
+  <rect width="5" height="5" fill="#ffffff" class="dust" style="--ex: 610px; --ey: 250px;" />
+  <rect width="6" height="6" fill="#a855f7" class="dust" style="--ex: 180px; --ey: 55px;" />
+  <rect width="5" height="5" fill="#22d3ee" class="dust" style="--ex: 670px; --ey: 50px;" />
+  <rect width="6" height="6" fill="#38bdf8" class="dust" style="--ex: 310px; --ey: 245px;" />
+  <rect width="5" height="5" fill="#f43f5e" class="dust" style="--ex: 540px; --ey: 30px;" />
+
+  
+  <g filter="url(#glow)">
+    
+    <rect width="10" height="10" class="p" style="--ex: 110px; --ey: 40px; --fx: 145px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 80px; --ey: 95px; --fx: 145px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 130px; --ey: 180px; --fx: 145px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 95px; --ey: 210px; --fx: 145px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 170px; --ey: 230px; --fx: 145px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 210px; --ey: 200px; --fx: 157px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 190px; --ey: 160px; --fx: 169px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 160px; --ey: 30px; --fx: 195px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 220px; --ey: 20px; --fx: 207px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 250px; --ey: 50px; --fx: 219px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 150px; --ey: 110px; --fx: 195px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 185px; --ey: 140px; --fx: 195px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 230px; --ey: 90px; --fx: 207px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 260px; --ey: 130px; --fx: 219px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 245px; --ey: 190px; --fx: 219px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 175px; --ey: 220px; --fx: 195px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 215px; --ey: 240px; --fx: 207px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 265px; --ey: 215px; --fx: 219px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 270px; --ey: 40px; --fx: 245px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 290px; --ey: 200px; --fx: 257px; --fy: 109px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 280px; --ey: 30px; --fx: 283px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 320px; --ey: 25px; --fx: 295px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 265px; --ey: 80px; --fx: 283px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 340px; --ey: 60px; --fx: 307px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 275px; --ey: 150px; --fx: 283px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 350px; --ey: 110px; --fx: 307px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 285px; --ey: 210px; --fx: 283px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 345px; --ey: 185px; --fx: 307px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 300px; --ey: 235px; --fx: 283px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 330px; --ey: 225px; --fx: 295px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 355px; --ey: 20px; --fx: 333px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 380px; --ey: 35px; --fx: 345px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 405px; --ey: 25px; --fx: 357px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 330px; --ey: 75px; --fx: 333px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 340px; --ey: 130px; --fx: 333px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 375px; --ey: 90px; --fx: 345px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 335px; --ey: 195px; --fx: 333px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 350px; --ey: 240px; --fx: 333px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 380px; --ey: 220px; --fx: 345px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 405px; --ey: 235px; --fx: 357px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 415px; --ey: 15px; --fx: 383px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 455px; --ey: 20px; --fx: 407px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 400px; --ey: 65px; --fx: 383px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 465px; --ey: 60px; --fx: 407px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 395px; --ey: 165px; --fx: 383px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 470px; --ey: 170px; --fx: 407px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 410px; --ey: 215px; --fx: 389px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 450px; --ey: 210px; --fx: 401px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 430px; --ey: 245px; --fx: 395px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 485px; --ey: 35px; --fx: 433px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 495px; --ey: 225px; --fx: 445px; --fy: 109px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 510px; --ey: 25px; --fx: 471px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 540px; --ey: 20px; --fx: 483px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 570px; --ey: 35px; --fx: 495px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 490px; --ey: 80px; --fx: 471px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 485px; --ey: 145px; --fx: 471px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 495px; --ey: 195px; --fx: 471px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 515px; --ey: 235px; --fx: 471px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 545px; --ey: 240px; --fx: 483px; --fy: 133px;" />
+    <rect width="10" height="10" class="p" style="--ex: 575px; --ey: 220px; --fx: 495px; --fy: 133px;" />
+
+    
+    <rect width="10" height="10" class="p" style="--ex: 585px; --ey: 25px; --fx: 521px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 615px; --ey: 20px; --fx: 533px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 645px; --ey: 40px; --fx: 545px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 560px; --ey: 85px; --fx: 521px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 655px; --ey: 80px; --fx: 545px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 565px; --ey: 140px; --fx: 521px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 610px; --ey: 135px; --fx: 533px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 640px; --ey: 145px; --fx: 545px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 575px; --ey: 195px; --fx: 521px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 590px; --ey: 235px; --fx: 521px; --fy: 133px;" />
+
+    
