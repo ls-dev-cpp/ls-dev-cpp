@@ -189,3 +189,18 @@
     <rect width="10" height="10" class="p" style="--ex: 590px; --ey: 235px; --fx: 521px; --fy: 133px;" />
 
     
+    <rect width="10" height="10" class="p" style="--ex: 665px; --ey: 25px; --fx: 571px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 695px; --ey: 35px; --fx: 583px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 725px; --ey: 55px; --fx: 595px; --fy: 85px;" />
+    <rect width="10" height="10" class="p" style="--ex: 650px; --ey: 115px; --fx: 571px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 735px; --ey: 105px; --fx: 595px; --fy: 97px;" />
+    <rect width="10" height="10" class="p" style="--ex: 660px; --ey: 170px; --fx: 571px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 700px; --ey: 165px; --fx: 583px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 730px; --ey: 175px; --fx: 595px; --fy: 109px;" />
+    <rect width="10" height="10" class="p" style="--ex: 645px; --ey: 215px; --fx: 571px; --fy: 121px;" />
+    <rect width="10" height="10" class="p" style="--ex: 685px; --ey: 235px; --fx: 571px; --fy: 133px;" />
+  </g>
+
+  
+  <text x="50%" y="185" text-anchor="middle" class="sub">&lt; C++ DEVELOPER /&gt;</text>
+</svg>
