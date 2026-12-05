@@ -17,9 +17,7 @@
 
 struct Dev {
     std::string username = "ls-dev-cpp";
-    std::string location = "Argentina";
-    std::vector<std::string> focus = {"C++", "Problem Solving", "Software Engineering"};
-    bool openToWork = true;
+    std::vector<std::string> focus = {"C++"};
 };
 
 int main() {
